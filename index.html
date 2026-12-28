@@ -1,4 +1,31 @@
 <!DOCTYPE html>
+<!--
+ShakeItUp
+
+MIT License
+
+Copyright (c) 2026 orlandonerz
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Schrift Fredoka: SIL Open Font License 1.1, siehe OFL.txt
+-->
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -175,6 +202,7 @@ a{color:var(--ink);font-weight:500}
 #head .btn{position:relative}#head .btn .dot{position:absolute;right:5px;top:3px;width:11px;height:11px;border-radius:50%;background:#d0561a}
 .lgd{display:flex;flex-wrap:wrap;gap:6px 24px;margin:0 0 16px;font-weight:600}.lgd span{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere}.lgd i{flex:none;font-style:normal;min-width:1.6em;height:1.6em;border-radius:.8em;background:var(--ink);color:#fff;display:grid;place-items:center}
 #lgd .lgd{margin:0;padding:16px 26px 0 22px;font-size:clamp(15px,2vw,26px);line-height:1.15}#print .lgd{font-size:13pt;margin-bottom:4mm}#print .lgd i{background:none;color:inherit;min-width:0;height:auto}#print .lgd i::after{content:":"}
+.more.empty{margin:0 auto 24px;padding:0 6px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -204,7 +232,7 @@ a{color:var(--ink);font-weight:500}
 <script>
 "use strict";
 /* ---------- Daten ---------- */
-const KEY="gruppen-app-v1", APP="gruppen-app", VERSION="5.0";
+const KEY="gruppen-app-v1", APP="gruppen-app", VERSION="5.1";
 /* Vorführung im digitalen Heft (index.html?demo): Beispielklasse in der Beameransicht, liest und speichert nichts */
 const DEMO=location.search==="?demo";
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -615,7 +643,8 @@ function vBackup(){return `<div class="card empty"><h2>Sicherung speichern</h2><
   <div class="card empty"><h2>Sicherung laden</h2><p>Du siehst zuerst, welcher Stand neuer ist, und wählst dann die Klassen aus, die übernommen werden.</p>
   <button class="btn" data-act="pick">Datei auswählen</button>
   <p class="mute small" style="margin:14px 0 0">Die Datei gehört auf ein Dienstgerät oder genehmigtes Privatgerät und nicht auf GitHub.</p></div>
-  <p class="mute small empty"><span id="off">${offline}</span><br>ShakeItUp Version ${VERSION}</p>`}
+  <p class="mute small empty"><span id="off">${offline}</span><br>ShakeItUp Version ${VERSION}</p>
+  <details class="more empty small"><summary>Lizenz</summary><p>© 2026 orlandonerz. ShakeItUp ist kostenlos und steht unter der MIT-Lizenz. Du darfst die App nutzen, verändern und weitergeben, solange der Lizenzhinweis erhalten bleibt. Sie wird ohne Gewähr bereitgestellt, eine Haftung ist ausgeschlossen, soweit das Gesetz es zulässt.</p><p>Schrift: Fredoka, © The Fredoka Project Authors, SIL Open Font License 1.1.</p><p>Die vollständigen Texte liegen als LICENSE und OFL.txt bei den Programmdateien.</p></details>`}
 function vPass(){return `<form class="card empty" id="passform"><h2>Passwort eingeben</h2><p>Diese Sicherung ist verschlüsselt.</p>
   <label class="f"><span>Passwort</span><input class="in" type="password" id="pw" autocomplete="off"></label>
   <div class="row"><button class="btn pri" type="submit">Öffnen</button><button class="btn" type="button" data-act="view" data-v="backup">Abbrechen</button></div></form>`}
